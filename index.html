@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parul University Portugal | Portal Oficial de Candidaturas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b1f3a;
+            --primary-light: #1d4ed8;
+            --accent: #f43f5e;
+            --accent-hover: #e11d48;
+            --emola: #ff6b00;
+            --glass-bg: rgba(255, 255, 255, 0.88);
+            --glass-strong: rgba(255, 255, 255, 0.94);
+            --text: #0f172a;
+            --muted: #475569;
+            --success: #059669;
+            --border: rgba(255, 255, 255, 0.65);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Fundo moderno com foto meio visível fixa */
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg, rgba(11, 31, 58, 0.84) 0%, rgba(15, 23, 42, 0.78) 50%, rgba(30, 58, 138, 0.82) 100%),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=85') center/cover fixed no-repeat;
+        }
+
+        /* Top Banner Vagas Limitadas */
+        .top-alert {
+            background: linear-gradient(90deg, #e11d48, #be123c, #e11d48);
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.35);
+        }
+
+        /* Navbar Glassmorphism (5 Páginas) */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary);
+            cursor: pointer;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent), #fb7185);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid transparent;
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(11, 31, 58, 0.25);
+        }
+
+        .nav-btn.cta-nav {
+            background: linear-gradient(135deg, var(--accent), #e11d48);
+            color: white;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+        }
+
+        /* Container & Telas */
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+            min-height: 75vh;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Títulos de Secção sobre o fundo escuro */
+        .section-heading {
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .section-sub {
+            color: #cbd5e1;
+        }
+
+        /* Hero Section (Tela 1) */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 31, 58, 0.78), rgba(30, 58, 138, 0.72)),
+                        url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1350&q=80') center/cover;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 24px;
+            padding: 65px 45px;
+            color: white;
+            margin-bottom: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+        }
+
+        .badge-vagas {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(244, 63, 94, 0.95), rgba(225, 29, 72, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4.2vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 1.08rem;
+            color: #e2e8f0;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #e11d48);
+            color: white;
+            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(244, 63, 94, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            margin-left: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Grids & Cards Glassmorphism */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: var(--glass-strong);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .tag-vaga {
+            background: #ffe4e6;
+            color: #be123c;
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Wizard / Simulador de Inscrição Glass */
+        .wizard-box {
+            background: var(--glass-strong);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 36px;
+            max-width: 720px;
+            margin: 0 auto;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
+            border: 1px solid var(--border);
+        }
+
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--muted);
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .stepper span.active-step {
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 7px;
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-light);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+        }
+
+        /* Caixa Pagamento e-Mola */
+        .emola-card {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 2px solid var(--emola);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.12);
+        }
+
+        .emola-number {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--emola);
+            letter-spacing: 1.2px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1.5px dashed var(--emola);
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--emola), #ea580c);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.04);
+        }
+
+        /* Footer Glass */
+        footer {
+            background: rgba(11, 31, 58, 0.9);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 40px 20px;
+            margin-top: 70px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero { padding: 38px 22px; }
+            .wizard-box { padding: 24px 18px; }
+            .btn-secondary { margin-left: 0; margin-top: 12px; display: block; text-align: center; }
+            .btn-primary { display: block; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-alert">
+        ⚠️ ATENÇÃO: Vagas Limitadas para o Ano Letivo em Portugal! Taxa única de inscrição: 750 MT via e-Mola.
+    </div>
+
+    <!-- Navegação Principal (5 Páginas) -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="showScreen('tela-1')">
+                🎓 PARUL-UNIVERSITY <span>PORTUGAL</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" id="nav-p1" onclick="showScreen('tela-1')">1. Início</button>
+                <button class="nav-btn" id="nav-p2" onclick="showScreen('tela-2')">2. Cursos & Vagas</button>
+                <button class="nav-btn cta-nav" id="nav-p3" onclick="showScreen('tela-4')">3. Inscrever-se</button>
+                <button class="nav-btn" id="nav-p4" onclick="showScreen('tela-8')">4. Consultar Estado</button>
+                <button class="nav-btn" id="nav-p5" onclick="showScreen('tela-9')">5. Campus & Contactos</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 1: INÍCIO (TELA 1)                                 -->
+        <!-- ========================================================= -->
+        <section id="tela-1" class="screen active">
+            <div class="hero">
+                <div class="badge-vagas">🔥 ÚLTIMAS 18 VAGAS DISPONÍVEIS PARA ESTUDANTES</div>
+                <h1>Estude na Parul University em Portugal com Apoio Completo</h1>
+                <p>Garanta a sua vaga no ensino superior europeu. Processo de simulação e pré-inscrição rápido, transparente e com acompanhamento para visto de estudante.</p>
+                <button class="btn btn-primary" onclick="showScreen('tela-4')">Iniciar Inscrição Agora (750 MT)</button>
+                <button class="btn btn-secondary" onclick="showScreen('tela-2')">Explorar Cursos</button>
+            </div>
+
+            <h2 class="section-heading" style="margin-bottom: 8px;">Porquê escolher a Parul University Portugal?</h2>
+            <p class="section-sub">Infraestrutura moderna, diplomas reconhecidos internacionalmente e suporte dedicado ao estudante.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="Campus Moderno">
+                    <div class="card-body">
+                        <span class="tag-vaga">Ensino Europeu</span>
+                        <h3>Campus Tecnológico em Portugal</h3>
+                        <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Laboratórios equipados, bibliotecas digitais e integração direta no mercado de trabalho europeu.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Estudantes">
+                    <div class="card-body">
+                        <span class="tag-vaga">Vagas Limitadas</span>
+                        <h3>Carta de Aceitação Rápida</h3>
+                        <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Após confirmação do pagamento manual de 750 MT, a sua candidatura entra imediatamente em análise prioritária.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80" alt="Alojamento">
+                    <div class="card-body">
+                        <span class="tag-vaga">Apoio ao Estudante</span>
+                        <h3>Residência & Visto D4</h3>
+                        <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">Orientação completa para documentação consular e alojamento estudantil em Portugal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 2: CURSOS & VAGAS (TELA 2: LISTA / TELA 3: DETALHE)-->
+        <!-- ========================================================= -->
+        <section id="tela-2" class="screen">
+            <h2 class="section-heading">Cursos Disponíveis — Parul University Portugal</h2>
+            <p class="section-sub" style="margin-bottom: 20px;">Selecione um curso para ver os requisitos ou avançar diretamente para a inscrição.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Engenharia Informática">
+                    <div class="card-body">
+                        <span class="tag-vaga">Restam 4 Vagas</span>
+                        <h3>Engenharia Informática & IA</h3>
+                        <p style="font-size: 0.88rem; color: var(--muted); margin: 8px 0 15px;">Licenciatura (3 Anos) • Regime Presencial em Lisboa/Porto.</p>
+                        <button class="btn btn-primary" style="width:100%" onclick="openCourseDetail('Engenharia Informática & IA', '4 Vagas', '12ª Classe concluída (Ciências/Matemática), Passaporte válido, Taxa de Inscrição: 750 MT.')">Ver Detalhes & Vagas</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Enfermagem">
+                    <div class="card-body">
+                        <span class="tag-vaga">Restam 3 Vagas</span>
+                        <h3>Ciências de Enfermagem & Saúde</h3>
+                        <p style="font-size: 0.88rem; color: var(--muted); margin: 8px 0 15px;">Licenciatura (4 Anos) • Estágios hospitalares garantidos em Portugal.</p>
+                        <button class="btn btn-primary" style="width:100%" onclick="openCourseDetail('Ciências de Enfermagem & Saúde', '3 Vagas', '12ª Classe concluída (Biologia/Química), Passaporte válido, Taxa de Inscrição: 750 MT.')">Ver Detalhes & Vagas</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Gestão">
+                    <div class="card-body">
+                        <span class="tag-vaga">Restam 6 Vagas</span>
+                        <h3>Gestão de Empresas & Finanças</h3>
+                        <p style="font-size: 0.88rem; color: var(--muted); margin: 8px 0 15px;">Licenciatura (3 Anos) • Foco em negócios internacionais e empreendedorismo.</p>
+                        <button class="btn btn-primary" style="width:100%" onclick="openCourseDetail('Gestão de Empresas & Finanças', '6 Vagas', '12ª Classe concluída (Qualquer área), Passaporte válido, Taxa de Inscrição: 750 MT.')">Ver Detalhes & Vagas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA 3: DETALHES DO CURSO SELECIONADO -->
+        <section id="tela-3" class="screen">
+            <div class="wizard-box">
+                <button class="nav-btn" onclick="showScreen('tela-2')" style="margin-bottom: 15px;">← Voltar aos Cursos</button>
+                <span class="tag-vaga" id="det-vagas">Vagas Limitadas</span>
+                <h2 id="det-titulo" style="color: var(--primary); margin-bottom: 12px;">Curso</h2>
+                <p id="det-req" style="margin-bottom: 20px; color: var(--text);"></p>
+                <div style="background: rgba(241, 245, 249, 0.9); padding: 16px; border-radius: 12px; margin-bottom: 20px; font-size: 0.9rem; border: 1px solid #cbd5e1;">
+                    <strong>📌 Taxa Administrativa de Inscrição:</strong> 750 MT (Pagamento manual via e-Mola para reserva imediata da vaga).
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectCourseAndGo()">Candidatar-me a este Curso Agora</button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 3: SIMULADOR DE INSCRIÇÃO (TELAS 4, 5, 6 e 7)      -->
+        <!-- ========================================================= -->
+
+        <!-- TELA 4: PASSO 1 - DADOS DO ESTUDANTE -->
+        <section id="tela-4" class="screen">
+            <div class="wizard-box">
+                <div class="stepper">
+                    <span class="active-step">1. Dados Pessoais</span>
+                    <span>2. Curso & Escolaridade</span>
+                    <span>3. Pagamento e-Mola</span>
+                    <span>4. Recibo</span>
+                </div>
+                <h2 style="color: var(--primary); margin-bottom: 6px;">Simulador de Inscrição — Passo 1</h2>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Preencha os seus dados exatamente como constam no Bilhete de Identidade ou Passaporte.</p>
+
+                <div class="form-group">
+                    <label>Nome Completo do Estudante *</label>
+                    <input type="text" id="inp-nome" placeholder="Ex: João Carlos Macamo" required>
+                </div>
+                <div class="form-group">
+                    <label>Número de WhatsApp / Telemóvel *</label>
+                    <input type="tel" id="inp-telefone" placeholder="Ex: 84 123 4567" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mail Pessoal *</label>
+                    <input type="email" id="inp-email" placeholder="Ex: joao@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Número de BI ou Passaporte *</label>
+                    <input type="text" id="inp-doc" placeholder="Ex: 110100234567B" required>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="goToStep2()">Continuar para Escolha do Curso →</button>
+            </div>
+        </section>
+
+        <!-- TELA 5: PASSO 2 - ESCOLHA DO CURSO & SIMULAÇÃO -->
+        <section id="tela-5" class="screen">
+            <div class="wizard-box">
+                <div class="stepper">
+                    <span>✓ 1. Dados</span>
+                    <span class="active-step">2. Curso & Escolaridade</span>
+                    <span>3. Pagamento e-Mola</span>
+                    <span>4. Recibo</span>
+                </div>
+                <h2 style="color: var(--primary); margin-bottom: 6px;">Escolha Académica — Passo 2</h2>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Selecione a formação pretendida na Parul University Portugal.</p>
+
+                <div class="form-group">
+                    <label>Curso Pretendido *</label>
+                    <select id="inp-curso">
+                        <option value="Engenharia Informática & IA">Engenharia Informática & IA (4 vagas restantes)</option>
+                        <option value="Ciências de Enfermagem & Saúde">Ciências de Enfermagem & Saúde (3 vagas restantes)</option>
+                        <option value="Gestão de Empresas & Finanças">Gestão de Empresas & Finanças (6 vagas restantes)</option>
+                        <option value="Direito & Relações Internacionais">Direito & Relações Internacionais (5 vagas restantes)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nível Académico Concluído *</label>
+                    <select id="inp-nivel">
+                        <option value="12ª Classe Concluída">12ª Classe Concluída</option>
+                        <option value="A frequentar a 12ª Classe">A frequentar a 12ª Classe</option>
+                        <option value="Licenciatura (Para Mestrado)">Licenciatura (Para Mestrado)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Possui Passaporte?</label>
+                    <select id="inp-passaporte">
+                        <option value="Sim, já tenho passaporte">Sim, já tenho passaporte</option>
+                        <option value="Em tratamento">Em tratamento</option>
+                        <option value="Ainda vou tratar">Ainda vou tratar</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" style="background: #e2e8f0; color: var(--text);" onclick="showScreen('tela-4')">← Voltar</button>
+                    <button class="btn btn-primary" style="flex: 1;" onclick="showScreen('tela-6')">Avançar para Pagamento (750 MT) →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA 6: PASSO 3 - PAGAMENTO MANUAL VIA E-MOLA (750 MT) -->
+        <section id="tela-6" class="screen">
+            <div class="wizard-box">
+                <div class="stepper">
+                    <span>✓ 1. Dados</span>
+                    <span>✓ 2. Curso</span>
+                    <span class="active-step">3. Pagamento e-Mola</span>
+                    <span>4. Recibo</span>
+                </div>
+                <h2 style="color: var(--primary);">Pagamento Manual de Inscrição</h2>
+                <p style="color: var(--muted); font-size: 0.9rem;">Para validar a sua vaga limitada na Parul University Portugal, efetue a transferência manual de <strong>750 MT</strong>.</p>
+
+                <div class="emola-card">
+                    <div style="font-weight: 800; color: var(--emola); font-size: 0.95rem;">📲 TRANSFERÊNCIA E-MOLA (MOVITEL)</div>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">1. Marque <strong>*898#</strong> ou abra o App e-Mola.<br>
+                    2. Transfira o valor exato de <strong>750,00 MT</strong> para o número oficial abaixo:</p>
+
+                    <div class="emola-number">
+                        <span>878918958</span>
+                        <button class="copy-btn" onclick="copyEmola()">Copiar Número</button>
+                    </div>
+                    <div style="font-size: 0.82rem; color: var(--text);">
+                        <strong>Destinatário:</strong> Secretaria Académica — Parul University Portugal
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Código / ID da Transação e-Mola (Ex: PP261130.1605...) *</label>
+                    <input type="text" id="inp-txid" placeholder="Cole aqui o código recebido por SMS da Movitel" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome da Conta e-Mola que fez o envio *</label>
+                    <input type="text" id="inp-pagador" placeholder="Nome do titular do número que transferiu">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" style="background: #e2e8f0; color: var(--text);" onclick="showScreen('tela-5')">← Voltar</button>
+                    <button class="btn btn-primary" style="flex: 1; background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);" onclick="finalizarInscricao()">Confirmar Pagamento & Finalizar ✓</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA 7: PASSO 4 - RECIBO & COMPROVATIVO GERADO -->
+        <section id="tela-7" class="screen">
+            <div class="wizard-box" style="border-top: 6px solid var(--success);">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 3rem;">✅</div>
+                    <h2 style="color: var(--success);">Inscrição Submetida com Sucesso!</h2>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Guarde o seu código de candidatura para consultar a aprovação.</p>
+                </div>
+
+                <div style="background: rgba(248, 250, 252, 0.9); border: 1px solid #cbd5e1; border-radius: 14px; padding: 20px; margin-bottom: 20px;">
+                    <p><strong>Código de Candidatura:</strong> <span id="rec-codigo" style="color: var(--accent); font-weight: 800;">PUP-2026-8841</span></p>
+                    <p><strong>Estudante:</strong> <span id="rec-nome"></span></p>
+                    <p><strong>Curso:</strong> <span id="rec-curso"></span></p>
+                    <p><strong>Taxa Paga:</strong> 750,00 MT (e-Mola: 878918958)</p>
+                    <p><strong>Ref. Transação e-Mola:</strong> <span id="rec-txid"></span></p>
+                    <p><strong>Estado Atual:</strong> <span style="background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 6px; font-weight: 700;">Em Validação Manual (até 2h)</span></p>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="showScreen('tela-8')">Acompanhar Minha Candidatura →</button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 4: CONSULTAR ESTADO (TELA 8)                       -->
+        <!-- ========================================================= -->
+        <section id="tela-8" class="screen">
+            <div class="wizard-box">
+                <h2 style="color: var(--primary); margin-bottom: 8px;">Consultar Estado da Candidatura</h2>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Insira o seu código de candidatura (ex: PUP-2026-...) ou número de BI/Passaporte.</p>
+
+                <div class="form-group">
+                    <label>Código de Candidatura ou Nº Documento</label>
+                    <input type="text" id="busca-codigo" placeholder="Digite o código gerado na inscrição">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="consultarStatus()">Verificar Estado</button>
+
+                <div id="resultado-consulta" style="margin-top: 25px; display: none; background: rgba(241, 245, 249, 0.95); padding: 20px; border-radius: 14px; border: 1px solid #cbd5e1;">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">Resultado Encontrado:</h4>
+                    <p id="status-texto" style="font-size: 0.92rem;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 5: CAMPUS & CONTACTOS (TELA 9: CAMPUS / TELA 10: FAQ)-->
+        <!-- ========================================================= -->
+        <section id="tela-9" class="screen">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                <h2 class="section-heading">Vida no Campus & Apoio ao Estudante</h2>
+                <button class="btn btn-primary" onclick="showScreen('tela-10')">Ver Perguntas Frequentes (Tela 10) →</button>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="Biblioteca">
+                    <div class="card-body">
+                        <h3>Biblioteca Central</h3>
+                        <p style="font-size: 0.88rem; color: var(--muted);">Acesso 24h a acervos científicos europeus e salas de estudo colaborativo.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Laboratórios">
+                    <div class="card-body">
+                        <h3>Laboratórios de Inovação</h3>
+                        <p style="font-size: 0.88rem; color: var(--muted);">Equipamentos de última geração para aulas práticas desde o 1º semestre.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Atendimento">
+                    <div class="card-body">
+                        <h3>Secretaria de Admissões</h3>
+                        <p style="font-size: 0.88rem; color: var(--muted);">Linha Direta & e-Mola Oficial: <strong>878918958</strong><br>Atendimento: Seg a Sáb, 08h às 18h.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA 10: PERGUNTAS FREQUENTES & SUPORTE -->
+        <section id="tela-10" class="screen">
+            <div class="wizard-box">
+                <button class="nav-btn" onclick="showScreen('tela-9')" style="margin-bottom: 15px;">← Voltar ao Campus</button>
+                <h2 style="color: var(--primary); margin-bottom: 18px;">Perguntas Frequentes (FAQ)</h2>
+
+                <div style="margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 12px;">
+                    <strong>1. Como funciona o pagamento da taxa de 750 MT?</strong>
+                    <p style="font-size: 0.9rem; color: var(--muted); margin-top: 4px;">A taxa de inscrição é paga manualmente via e-Mola para o número oficial <strong>878918958</strong>. Após transferir, insira o código da transação na Tela de Pagamento para reservar a sua vaga.</p>
+                </div>
+
+                <div style="margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 12px;">
+                    <strong>2. Por que as vagas são limitadas?</strong>
+                    <p style="font-size: 0.9rem; color: var(--muted); margin-top: 4px;">Cada turma internacional na Parul University Portugal possui um limite rigoroso de estudantes para garantir qualidade de ensino e emissão célere da Carta de Aceitação.</p>
+                </div>
+
+                <div>
+                    <strong>3. Quanto tempo demora a resposta após a inscrição?</strong>
+                    <p style="font-size: 0.9rem; color: var(--muted); margin-top: 4px;">A validação do pagamento e-Mola ocorre em até 2 horas úteis, e o protocolo da carta de pré-admissão é enviado por WhatsApp e E-mail.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Parul University — Polo de Admissões Portugal</strong></p>
+        <p style="margin-top: 6px; font-size: 0.82rem;">Portal Oficial de Simulação e Pré-Inscrição Estudantil • Pagamento e-Mola: 878918958 (750 MT)</p>
+    </footer>
+
+    <script>
+        let selectedCourseGlobal = "Engenharia Informática & IA";
+        let inscricaoSalva = null;
+
+        // Alternar entre as 10 Telas e destacar a Página ativa
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Atualizar botões do menu das 5 páginas
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (screenId === 'tela-1') document.getElementById('nav-p1').classList.add('active');
+            if (screenId === 'tela-2' || screenId === 'tela-3') document.getElementById('nav-p2').classList.add('active');
+            if (['tela-4','tela-5','tela-6','tela-7'].includes(screenId)) document.getElementById('nav-p3').classList.add('active');
+            if (screenId === 'tela-8') document.getElementById('nav-p4').classList.add('active');
+            if (screenId === 'tela-9' || screenId === 'tela-10') document.getElementById('nav-p5').classList.add('active');
+        }
+
+        // Abrir Tela 3 (Detalhes do Curso)
+        function openCourseDetail(titulo, vagas, req) {
+            selectedCourseGlobal = titulo;
+            document.getElementById('det-titulo').innerText = titulo;
+            document.getElementById('det-vagas').innerText = "🔥 " + vagas + " Disponíveis";
+            document.getElementById('det-req').innerText = "Requisitos: " + req;
+            showScreen('tela-3');
+        }
+
+        function selectCourseAndGo() {
+            document.getElementById('inp-curso').value = selectedCourseGlobal;
+            showScreen('tela-4');
+        }
+
+        function goToStep2() {
+            const nome = document.getElementById('inp-nome').value.trim();
+            const tel = document.getElementById('inp-telefone').value.trim();
+            if (!nome || !tel) {
+                alert("Por favor, preencha o seu Nome Completo e Telemóvel para continuar.");
+                return;
+            }
+            showScreen('tela-5');
+        }
+
+        function copyEmola() {
+            navigator.clipboard.writeText("878918958");
+            alert("Número e-Mola 878918958 copiado! Transfira 750 MT e cole o código da transação.");
+        }
+
+        function finalizarInscricao() {
+            const txid = document.getElementById('inp-txid').value.trim();
+            if (!txid) {
+                alert("Por favor, insira o Código da Transação e-Mola (750 MT) para validar a inscrição.");
+                return;
+            }
+
+            const nome = document.getElementById('inp-nome').value;
+            const curso = document.getElementById('inp-curso').value;
+            const doc = document.getElementById('inp-doc').value;
+            const codigo = "PUP-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+            inscricaoSalva = { codigo, nome, curso, doc, txid };
+            localStorage.setItem('parul_inscricao', JSON.stringify(inscricaoSalva));
+
+            document.getElementById('rec-codigo').innerText = codigo;
+            document.getElementById('rec-nome').innerText = nome;
+            document.getElementById('rec-curso').innerText = curso;
+            document.getElementById('rec-txid').innerText = txid;
+
+            showScreen('tela-7');
+        }
+
+        function consultarStatus() {
+            const busca = document.getElementById('busca-codigo').value.trim();
+            const resBox = document.getElementById('resultado-consulta');
+            const resText = document.getElementById('status-texto');
+            const saved = JSON.parse(localStorage.getItem('parul_inscricao'));
+
+            resBox.style.display = 'block';
+            if (saved && (busca === saved.codigo || busca === saved.doc)) {
+                resText.innerHTML = `
+                    <strong>Estudante:</strong> ${saved.nome}<br>
+                    <strong>Curso:</strong> ${saved.curso}<br>
+                    <strong>Pagamento e-Mola (750 MT):</strong> Ref. ${saved.txid}<br>
+                    <strong>Situação:</strong> <span style="color:#d97706; font-weight:700;">Aguardando confirmação final da tesouraria (Número 878918958).</span>
+                `;
+            } else {
+                resText.innerHTML = `Nenhuma inscrição encontrada para <strong>"${busca}"</strong>. Verifique o código gerado no recibo ou efetue uma nova inscrição.`;
+            }
+        }
+    </script>
+</body>
+</html>
